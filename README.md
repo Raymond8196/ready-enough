@@ -2,31 +2,53 @@
 
 *Know when to stop reviewing and start doing.*
 
-You've got a plan. You're about to ask your AI to review it one more time.
+You've reviewed the plan three times. Each review turned up something new. You're about to type “Can you take one more look?”
 
-Ready Enough is a small skill for Codex and Claude Code. It gives you **one next step** and a reason. If you should wait, it tells you what would change the decision.
+**That's when to use Ready Enough.**
 
-After [installation](#try-it), call it in the same conversation with `$ready-enough` (Codex) or `/ready-enough` (Claude Code).
+You'll get **one concrete next step** and a reason. If you need to wait, you'll also hear what would change the answer. You decide whether to act.
 
-## What it looks like
+## Try it in a fresh chat
 
-You've rewritten a book club invitation three times. The room is booked, everyone is waiting for the details, and you're still unsure about the opening line.
+[Install the skill](#installation), then copy the example for your app into a new chat.
+
+**Codex**
+
+```text
+$ready-enough I've rewritten my book club invitation five times. The time and place are confirmed, and everyone's waiting. Should I polish the opening or send it now?
+```
+
+**Claude Code**
+
+```text
+/ready-enough I've rewritten my book club invitation five times. The time and place are confirmed, and everyone's waiting. Should I polish the opening or send it now?
+```
+
+You might get a reply like this:
 
 > **Send the invitation as it is.**
 >
 > The time and place are clear, and a catchier opening won't change anyone's plans.
 
+**Already discussing a plan?** Just type `$ready-enough` in Codex or `/ready-enough` in Claude Code in that same conversation.
+
+## Would another review change what you do today?
+
+Imagine the next review came back with the opposite advice. If you'd still take the same next step, go ahead. If the answer would only change a later decision, save the check for then.
+
 ## Ready enough for what?
 
-Your CSV importer splits `"Lee, Sam"` into two fields. A new parser handles that row in a quick experiment. You still have last month's accepted files.
+If you're weighing two different decisions, name the one you're making now.
 
-**Can I start the fix?**
+Your CSV importer splits `"Lee, Sam"` into two fields. A new parser handles that row correctly. You still have last month's accepted files.
+
+`$ready-enough Can I start the fix?`
 
 > **Add a failing regression test for `"Lee, Sam"`.**
 >
-> You know the expected result, and a compatibility check can wait until you're ready to switch parsers.
+> You know the expected result. Compatibility with older files matters when you switch parsers.
 
-**Can I make the new parser the default?**
+`$ready-enough Can I make the new parser the default?`
 
 > **Compare both parsers on the failing row and the saved files first.**
 >
@@ -34,7 +56,7 @@ Your CSV importer splits `"Lee, Sam"` into two fields. A new parser handles that
 >
 > **When to reconsider** — Switch if the bug is fixed and all other changes are expected. Otherwise, keep the current default and inspect the first mismatch.
 
-## Try it
+## Installation
 
 To try it without installing anything, open [SKILL.md](SKILL.md) and copy everything from “Use this conversation” onward into a chat where you've discussed a plan.
 
@@ -46,7 +68,7 @@ For repeated use, run the command for your agent in a terminal with Git installe
 git clone https://github.com/Raymond8196/ready-enough.git ~/.agents/skills/ready-enough
 ```
 
-Invoke with `$ready-enough`.
+[Try the Codex example](#try-it-in-a-fresh-chat).
 
 ### [Claude Code](https://code.claude.com/docs/en/skills)
 
@@ -54,12 +76,10 @@ Invoke with `$ready-enough`.
 git clone https://github.com/Raymond8196/ready-enough.git ~/.claude/skills/ready-enough
 ```
 
-Invoke with `/ready-enough`.
+[Try the Claude Code example](#try-it-in-a-fresh-chat).
 
-## The question behind it
+## Inspiration
 
-> If another review reached the opposite conclusion, would I do anything differently today?
-
-If it would only change a later decision, save the review for then. Ready Enough gives advice based on the conversation. You decide whether to act.
+Inspired by [Matt Pocock's `grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md). Reach for `grill-me` when you're working out what you want to do. Reach for `ready-enough` when you're wondering whether to start.
 
 [MIT License](LICENSE)
