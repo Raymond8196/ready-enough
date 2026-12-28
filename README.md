@@ -18,10 +18,16 @@ You'll get **one concrete next step** and a reason. If you need to wait, you'll 
 $ready-enough I've rewritten my book club invitation five times. The time and place are confirmed, and everyone's waiting. Should I polish the opening or send it now?
 ```
 
-**Claude Code**
+**Claude Code, Antigravity App, or Antigravity CLI**
 
 ```text
 /ready-enough I've rewritten my book club invitation five times. The time and place are confirmed, and everyone's waiting. Should I polish the opening or send it now?
+```
+
+**Antigravity IDE** — Mention the skill by name in your prompt.
+
+```text
+Use ready-enough. I've rewritten my book club invitation five times. The time and place are confirmed, and everyone's waiting. Should I polish the opening or send it now?
 ```
 
 You might get a reply like this:
@@ -30,7 +36,7 @@ You might get a reply like this:
 >
 > The time and place are clear, and a catchier opening won't change anyone's plans.
 
-**Already discussing a plan?** Just type `$ready-enough` in Codex or `/ready-enough` in Claude Code in that same conversation.
+**Already discussing a plan?** Stay in that chat and send just the first part of your example (`$ready-enough`, `/ready-enough`, or `Use ready-enough`).
 
 ## Would another review change what you do today?
 
@@ -62,13 +68,15 @@ To try it without installing anything, open [SKILL.md](SKILL.md) and copy everyt
 
 For repeated use, run the command for your agent in a terminal with Git installed.
 
-### [Codex](https://learn.chatgpt.com/docs/build-skills)
+### [Codex](https://learn.chatgpt.com/docs/build-skills) and [Google Antigravity](https://antigravity.google/docs/skills/)
+
+Both tools read the same skills directory. If you already installed Ready Enough here for Codex, you can skip this step.
 
 ```sh
 git clone https://github.com/Raymond8196/ready-enough.git ~/.agents/skills/ready-enough
 ```
 
-[Try the Codex example](#try-it-in-a-fresh-chat).
+[Try the example for your app](#try-it-in-a-fresh-chat).
 
 ### [Claude Code](https://code.claude.com/docs/en/skills)
 
